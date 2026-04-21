@@ -57,42 +57,70 @@ code {
   gap: 1rem;
 }
 
-.header h1 { font-size: 1.4rem; font-weight: 700; }
-.header p  { font-size: 0.875rem; opacity: 0.75; }
-
-.nav {
-  background: white;
-  border-bottom: 2px solid var(--borde);
-  display: flex;
-  overflow-x: auto;
-  padding: 0 1rem;
-  gap: 0.25rem;
-  scrollbar-width: none;
+/* Header con logo + nav links */
+.header-logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
 }
 
-.nav-btn {
-  padding: 0.875rem 1.1rem;
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.header-link {
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--radio);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--gris);
-  white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-  margin-bottom: -2px;
+  transition: background 0.15s, color 0.15s;
 }
 
-.nav-btn:hover { color: var(--azul); }
-.nav-btn.activa { color: var(--azul); border-bottom-color: var(--azul); }
+.header-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.header-link.activa {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
 
 .main {
   flex: 1;
   padding: 2rem;
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
   width: 100%;
+}
+
+/* ── Quick cards (Home) ── */
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.quick-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: var(--azul-borde);
+}
+
+.quick-icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
 }
 
 /* ── Sección ── */

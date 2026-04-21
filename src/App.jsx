@@ -1,45 +1,35 @@
-import { useState } from 'react'
-import SeccionGaleria from './sections/SeccionGaleria'
-import SeccionPropsEditor from './sections/SeccionPropsEditor'
-import SeccionEventos from './sections/SeccionEventos'
-import SeccionTareas from './sections/SeccionTareas'
-import SeccionCarrito from './sections/SeccionCarrito'
-
-const SECCIONES = [
-  { id: 'galeria',  label: 'Galería',          componente: SeccionGaleria },
-  { id: 'props',    label: 'Editor de Props',   componente: SeccionPropsEditor },
-  { id: 'eventos',  label: 'Eventos',           componente: SeccionEventos },
-  { id: 'tareas',   label: 'Gestor de Tareas',  componente: SeccionTareas },
-  { id: 'carrito',  label: 'Carrito',           componente: SeccionCarrito },
-]
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Layout from './pages/Layout'
+import Home from './pages/Home'
+import Productos from './pages/Productos'
+import ProductoDetalle from './pages/ProductoDetalle'
+import Usuarios from './pages/Usuarios'
+import UsuarioDetalle from './pages/UsuarioDetalle'
+import NotFound from './pages/NotFound'
 
 export default function App() {
-  const [activa, setActiva] = useState('galeria')
-
-  const SeccionActiva = SECCIONES.find(s => s.id === activa)?.componente
-
   return (
-    <div className="app">
-      <header className="header">
-        <h1>React — Introducción</h1>
-        <p>Semestre 01, 2026</p>
-      </header>
+    <BrowserRouter>
+      <Routes>
+        {/* Layout envuelve todas las rutas — renderiza el <Outlet /> */}
+        <Route path="/" element={<Layout />}>
 
-      <nav className="nav">
-        {SECCIONES.map(seccion => (
-          <button
-            key={seccion.id}
-            className={`nav-btn ${activa === seccion.id ? 'activa' : ''}`}
-            onClick={() => setActiva(seccion.id)}
-          >
-            {seccion.label}
-          </button>
-        ))}
-      </nav>
+          {/* Ruta índice — se activa cuando el path es exactamente "/" */}
+          <Route index element={<Home />} />
 
-      <main className="main">
-        {SeccionActiva && <SeccionActiva />}
-      </main>
-    </div>
+          {/* Rutas de productos */}
+          <Route path="productos"     element={<Productos />} />
+          <Route path="productos/:id" element={<ProductoDetalle />} />
+
+          {/* Rutas de usuarios */}
+          <Route path="usuarios"     element={<Usuarios />} />
+          <Route path="usuarios/:id" element={<UsuarioDetalle />} />
+
+          {/* Wildcard — captura cualquier ruta no definida */}
+          <Route path="*" element={<NotFound />} />
+
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
