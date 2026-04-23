@@ -471,3 +471,109 @@ code {
 }
 
 .qty-btn:hover { background: var(--borde); }
+
+/* ── Header toggles ── */
+.header-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: white;
+  border-radius: var(--radio);
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: var(--fuente);
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.header-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --azul: #60a5fa;
+  --azul-hover: #3b82f6;
+  --azul-claro: #1e3a5f;
+  --azul-borde: #2563eb;
+  --verde: #4ade80;
+  --verde-claro: #052e16;
+  --rojo: #f87171;
+  --rojo-claro: #450a0a;
+  --amarillo-claro: #422006;
+  --gris-oscuro: #f1f5f9;
+  --gris: #94a3b8;
+  --gris-claro: #1e293b;
+  --borde: #334155;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] body {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .header {
+  background: #020617;
+}
+
+[data-theme="dark"] .demo,
+[data-theme="dark"] .tarjeta,
+[data-theme="dark"] .tarjeta-usuario,
+[data-theme="dark"] .quick-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] code {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .input {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .btn.secundario {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .btn.secundario:hover {
+  background: #334155;
+}
+
+[data-theme="dark"] .callout.info {
+  background: #172554;
+  border-color: #3b82f6;
+  color: #bfdbfe;
+}
+
+[data-theme="dark"] .callout.ok {
+  background: #052e16;
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+
+[data-theme="dark"] .callout.warn {
+  background: #422006;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+[data-theme="dark"] .callout.error {
+  background: #450a0a;
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+[data-theme="dark"] .filtros,
+[data-theme="dark"] .editor-controles {
+  background: #1e293b;
+  border-color: #334155;
+}

@@ -1,6 +1,6 @@
-# `02-router` — React Router v6
+# `03-context` — React Context API
 
-> Construye sobre `01-intro`. Convierte la app de una sola página en una aplicación multi-página con navegación del lado del cliente.
+> Construye sobre `02-router`. Introduce Context API para compartir estado global (tema y lenguaje) sin pasar props manualmente a través de cada nivel del árbol.
 
 ---
 
@@ -13,27 +13,52 @@ npm run dev
 
 ---
 
-## Tipos de rutas demostradas
+## Qué se añadió en esta rama
 
-| Tipo | Path | Componente |
-|------|------|------------|
-| Índice (index) | `/` | `Home` |
-| Estática | `/productos` | `Productos` |
-| Dinámica | `/productos/:id` | `ProductoDetalle` |
-| Estática | `/usuarios` | `Usuarios` |
-| Dinámica | `/usuarios/:id` | `UsuarioDetalle` |
-| Wildcard (404) | `*` | `NotFound` |
+| Archivo | Qué hace |
+|---------|----------|
+| `context/ThemeContext.jsx` | Contexto de tema (`light` / `dark`) con `useTheme()` |
+| `context/LangContext.jsx` | Contexto de idioma (`es` / `en`) con `useLang()` y función `t(key)` |
+| `pages/Contexto.jsx` | Demo interactivo: prop drilling vs. Context API |
 
 ---
 
-## Hooks de React Router usados
+## Contextos disponibles
 
-| Hook | Dónde | Para qué |
-|------|-------|----------|
-| `useParams` | `ProductoDetalle`, `UsuarioDetalle` | Leer el segmento dinámico `:id` de la URL |
-| `useNavigate` | `ProductoDetalle`, `UsuarioDetalle`, `NotFound` | Navegación programática y `navigate(-1)` |
-| `useSearchParams` | `Productos`, `Usuarios` | Sincronizar filtros con la URL (`?busqueda=...`) |
-| `useLocation` | `NotFound` | Leer la ruta que falló |
+| Contexto | Hook | Valor |
+|----------|------|-------|
+| `ThemeContext` | `useTheme()` | `{ theme, toggle }` |
+| `LangContext` | `useLang()` | `{ lang, toggle, t }` |
+
+Ambos contextos envuelven toda la app desde `App.jsx`. El tema se aplica globalmente mediante `data-theme` en `<html>` y variables CSS.
+
+---
+
+## Cómo funciona el tema
+
+```jsx
+// ThemeProvider aplica el atributo en <html>
+useEffect(() => {
+  document.documentElement.setAttribute('data-theme', theme)
+}, [theme])
+```
+
+```css
+/* index.css sobreescribe las variables CSS en modo oscuro */
+[data-theme="dark"] {
+  --gris-claro: #1e293b;
+  --borde: #334155;
+  /* ... */
+}
+```
+
+---
+
+## Ruta nueva
+
+| Path | Componente | Qué muestra |
+|------|------------|-------------|
+| `/contexto` | `Contexto` | Demo comparativo: prop drilling vs. Context API |
 
 ---
 
@@ -41,36 +66,40 @@ npm run dev
 
 ```
 src/
-├── App.jsx              # BrowserRouter + árbol de rutas
+├── App.jsx              # Providers + BrowserRouter + árbol de rutas
+├── context/
+│   ├── ThemeContext.jsx  # createContext + ThemeProvider + useTheme()
+│   └── LangContext.jsx   # createContext + LangProvider + useLang() + t()
 ├── pages/
-│   ├── Layout.jsx       # NavLink + Outlet (ruta padre compartida)
-│   ├── Home.jsx         # Ruta índice "/"
-│   ├── Productos.jsx    # Lista con useSearchParams
-│   ├── ProductoDetalle.jsx  # useParams + useNavigate
-│   ├── Usuarios.jsx     # Lista con useSearchParams
-│   ├── UsuarioDetalle.jsx   # useParams + useNavigate
-│   └── NotFound.jsx     # Wildcard "*" + useLocation
+│   ├── Layout.jsx        # Usa useTheme() y useLang() — toggles en el header
+│   ├── Contexto.jsx      # Demo: prop drilling (estado local) vs. Context API
+│   ├── Home.jsx
+│   ├── Productos.jsx
+│   ├── ProductoDetalle.jsx
+│   ├── Usuarios.jsx
+│   ├── UsuarioDetalle.jsx
+│   └── NotFound.jsx
 ├── tabla/
-│   └── datos.js         # 10 productos y 6 usuarios con datos completos
-└── components/          # Tarjeta, TarjetaUsuario, etc. (de 01-intro)
+│   └── datos.js
+└── components/
 ```
 
 ---
 
 ## Qué explorar
 
-1. **Busca en `/productos`** — observa cómo los parámetros `?busqueda=` y `?categoria=` aparecen en la URL. El filtro es bookmarkable.
-2. **Entra a un producto** — ve cómo cambia la URL a `/productos/3`. El botón "Volver" usa `navigate(-1)`.
-3. **Navega entre usuarios** — los botones anterior/siguiente usan `navigate('/usuarios/:id')`.
-4. **Visita una ruta inventada** — escribe `/xyz` en la barra. La ruta `*` captura todo lo demás.
-5. **NavLink activo** — observa cómo el link resaltado en la barra superior cambia automáticamente.
+1. **Header** — los botones 🌙 / ☀️ y ES / EN cambian el tema e idioma de toda la app desde cualquier página.
+2. **`/contexto` — Prop Drilling** — los controles de esa sección tienen su propio `useState`. Solo afectan ese mini-demo.
+3. **`/contexto` — Context** — los controles llaman a `toggle` del contexto real. Cambian igual que los del header porque comparten el mismo `Provider`.
+4. **Árbol de componentes** — observa cómo `Content` aparece marcado en rojo (pasa todo sin usar nada) en prop drilling, y sin props en la versión con Context.
+5. **`useTheme()` en cualquier componente** — sin importar en qué nivel del árbol esté, cualquier componente puede leer o cambiar el tema con un solo hook.
 
 ---
 
 ## Siguiente rama
 
 ```bash
-git checkout 03-state
+git checkout 04-...
 ```
 
-*Rama: `02-router` | Repositorio: React Progresivo*
+*Rama: `03-context` | Repositorio: React Progresivo*

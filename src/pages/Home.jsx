@@ -96,6 +96,15 @@ export default function Home() {
               </div>
             </div>
           </Link>
+          <Link to="/contexto" className="quick-card">
+            <div className="quick-icon">🌐</div>
+            <div>
+              <div style={{ fontWeight: '600' }}>Context API</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--gris)', marginTop: '0.2rem' }}>
+                Prop drilling vs. Context — tema y multilenguaje
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
 
