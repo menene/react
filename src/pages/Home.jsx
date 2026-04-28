@@ -18,7 +18,7 @@ export default function Home() {
           TechStore UVG
         </h1>
         <p style={{ opacity: 0.85, marginBottom: '1.5rem', fontSize: '1rem' }}>
-          Demo de React Router v6 — rutas anidadas, dinámicas, índice y wildcard
+          Demo de React — Router v6, Context API y los hooks mas comunes en accion
         </p>
         <Link
           to="/productos"
@@ -102,6 +102,15 @@ export default function Home() {
               <div style={{ fontWeight: '600' }}>Context API</div>
               <div style={{ fontSize: '0.85rem', color: 'var(--gris)', marginTop: '0.2rem' }}>
                 Prop drilling vs. Context — tema y multilenguaje
+              </div>
+            </div>
+          </Link>
+          <Link to="/hooks" className="quick-card">
+            <div className="quick-icon">🪝</div>
+            <div>
+              <div style={{ fontWeight: '600' }}>React Hooks</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--gris)', marginTop: '0.2rem' }}>
+                useState, useEffect, useRef, useReducer, useMemo y mas
               </div>
             </div>
           </Link>

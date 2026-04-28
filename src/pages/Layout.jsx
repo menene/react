@@ -4,19 +4,17 @@ import { useLang } from '../context/LangContext'
 
 export default function Layout() {
   const { theme, toggle: toggleTheme } = useTheme()
-  const { lang, toggle: toggleLang, t } = useLang()
+  const { lang, toggle: toggleLang } = useLang()
 
   const NAV_LINKS = [
-    { to: '/',          label: t('inicio'),    end: true },
-    { to: '/productos', label: t('productos'), end: false },
-    { to: '/usuarios',  label: t('usuarios'),  end: false },
-    { to: '/contexto',  label: t('contexto'),  end: false },
+    { to: '/hooks',   label: 'Hooks',   end: false },
+    { to: '/tienda',  label: 'Tienda',  end: false },
   ]
 
   return (
     <div className="app">
       <header className="header">
-        <span className="header-logo">{t('logo')}</span>
+        <span className="header-logo">React Hooks</span>
         <nav className="header-nav">
           {NAV_LINKS.map(({ to, label, end }) => (
             <NavLink
