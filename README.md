@@ -1,6 +1,6 @@
-# `04-hooks` — React Hooks
+# `05-reducers` — useReducer
 
-> Construye sobre `03-context`. Presenta los hooks más comunes de React con demos interactivos, y los aplica todos en una tienda en línea funcional.
+> Construye sobre `04-hooks`. Se enfoca en `useReducer`: su anatomía, patrones de uso recurrentes y un caso práctico completo.
 
 ---
 
@@ -15,61 +15,81 @@ npm run dev
 
 ## Qué se añadió en esta rama
 
-### Páginas de referencia (`/hooks/*`)
-
-| Archivo | Hook | Qué demuestra |
-|---------|------|---------------|
-| `pages/hooks/UseState.jsx` | `useState` | Contador, toggle, input controlado, estado con objeto |
-| `pages/hooks/UseEffect.jsx` | `useEffect` | Reloj con cleanup, fetch simulado con deps, listener de resize |
-| `pages/hooks/UseRef.jsx` | `useRef` | Referencia al DOM, cronómetro con interval ref, contador de renders |
-| `pages/hooks/UseContextHook.jsx` | `useContext` | Carrito inline con Provider + patrón de custom hook |
-| `pages/hooks/UseReducer.jsx` | `useReducer` | Lista de tareas con acciones ADD / TOGGLE / ELIMINAR / LIMPIAR |
-| `pages/hooks/UseMemo.jsx` | `useMemo` | Filtrar y ordenar 500 productos, deps selectivas |
-| `pages/hooks/UseCallback.jsx` | `useCallback` | Comparación lado a lado con `React.memo`, contadores de render |
-| `pages/hooks/UseCustomHook.jsx` | Custom Hooks | `useDebounce`, `useLocalStorage`, `useToggle`, `usePrevious` |
-
-### Tienda en línea (`/tienda`)
-
-Demo integrador que usa **9 hooks** en un solo feature cohesivo:
-
-| Hook | Dónde | Para qué |
-|------|-------|----------|
-| `useState` | `TiendaInterna` | Búsqueda, categoría, orden, carga, toast, modal activo |
-| `useEffect` ×4 | `TiendaInterna` + `CartProvider` | Carga inicial, ocultar toast, cargar y persistir carrito |
-| `useRef` | `TiendaInterna` | Enfocar input de búsqueda al limpiar |
-| `useMemo` | `TiendaInterna` | Filtrar y ordenar productos (solo recalcula con deps relevantes) |
-| `useCallback` | `TiendaInterna` | Estabilizar `handleAgregar` para `React.memo` |
-| `useReducer` | `CartProvider` | Gestión del carrito con acciones ADD / REMOVE / SET_QTY / CLEAR |
-| `useContext` | `useCart()` | Consumir el carrito en cualquier componente sin prop drilling |
-| `React.memo` | `TarjetaProducto` | Evitar re-renders innecesarios de las tarjetas |
-| `useDebounce` | `TiendaInterna` | Custom hook: retrasa el filtrado 300ms tras dejar de escribir |
-
-Cada badge de hook en la barra superior es **clicable** y muestra un modal con dónde y cómo se usa ese hook específicamente en la tienda.
-
-El carrito persiste en `localStorage` entre recargas de página.
-
-### Contexto nuevo
-
-| Archivo | Qué hace |
-|---------|----------|
-| `context/CartContext.jsx` | `CartProvider` con `useReducer` + `useEffect` para persistencia. Expone `useCart()` |
+| Archivo | Descripción |
+|---------|-------------|
+| `pages/ReducersHub.jsx` | Página de inicio: el problema que resuelven los reducers y referencia rápida |
+| `pages/reducers/Intro.jsx` | Anatomía del reducer, comparación con useState, campos de estado relacionados |
+| `pages/reducers/Patrones.jsx` | Formulario complejo, patrón async y undo/redo |
+| `pages/GestorTareas.jsx` | Caso práctico: task manager completo con un solo useReducer |
 
 ---
 
 ## Rutas
 
-| Path | Componente | Descripción |
+| Path | Componente | Qué muestra |
 |------|------------|-------------|
-| `/` | `HooksHub` | Menú principal con tarjetas para cada hook |
-| `/hooks/use-state` | `UseState` | Demo de `useState` |
-| `/hooks/use-effect` | `UseEffect` | Demo de `useEffect` |
-| `/hooks/use-ref` | `UseRef` | Demo de `useRef` |
-| `/hooks/use-context` | `UseContextHook` | Demo de `useContext` |
-| `/hooks/use-reducer` | `UseReducer` | Demo de `useReducer` |
-| `/hooks/use-memo` | `UseMemo` | Demo de `useMemo` |
-| `/hooks/use-callback` | `UseCallback` | Demo de `useCallback` |
-| `/hooks/custom` | `UseCustomHook` | Demo de custom hooks |
-| `/tienda` | `Tienda` | Tienda en línea integradora |
+| `/` | `ReducersHub` | Introducción, motivación y referencia rápida |
+| `/reducers/intro` | `Intro` | Anatomía, useState vs useReducer, campos relacionados |
+| `/reducers/patrones` | `Patrones` | Form state, async state, undo/redo |
+| `/tareas` | `GestorTareas` | Gestor de tareas interactivo |
+
+---
+
+## Ejemplos
+
+### 1 — Anatomía (`/reducers/intro`)
+
+La estructura mínima de un reducer y por qué funciona:
+
+```js
+function reducer(state, action) {
+  switch (action.type) {
+    case 'INCREMENTAR': return { ...state, count: state.count + 1 }
+    case 'RESET':       return initialState
+    default:            return state   // siempre retornar el estado actual
+  }
+}
+
+const [state, dispatch] = useReducer(reducer, { count: 0 })
+dispatch({ type: 'INCREMENTAR' })
+```
+
+También incluye comparación lado a lado con `useState` para el mismo problema.
+
+### 2 — Patrones (`/reducers/patrones`)
+
+**Formulario complejo** — una acción genérica `SET_CAMPO` maneja todos los inputs:
+```js
+case 'SET_CAMPO':
+  return { ...state, [action.campo]: action.valor, errors: { ...state.errors, [action.campo]: '' } }
+```
+
+**Patrón async** — los tres estados son mutuamente excluyentes por construcción:
+```js
+case 'FETCH_START':   return { status: 'loading', data: null,        error: null }
+case 'FETCH_SUCCESS': return { status: 'success', data: action.data, error: null }
+case 'FETCH_ERROR':   return { status: 'error',   data: null,        error: action.error }
+```
+
+**Undo/Redo** — historial con `past`, `present` y `future`:
+```js
+case 'UNDO':
+  return { past: state.past.slice(0,-1), present: state.past.at(-1), future: [state.present, ...state.future] }
+```
+
+### 3 — Caso práctico (`/tareas`)
+
+Gestor de tareas con las siguientes acciones:
+
+| Acción | Qué hace |
+|--------|----------|
+| `AGREGAR` | Añade una tarea con título, prioridad y categoría |
+| `ELIMINAR` | Elimina una tarea por ID |
+| `SET_STATUS` | Avanza el status en el flujo: pendiente → en-progreso → hecho → pendiente |
+| `SET_FILTRO` | Actualiza uno de los tres filtros (status, prioridad, categoría) |
+| `LIMPIAR_HECHAS` | Elimina todas las tareas completadas |
+| `TOGGLE_REDUCER` | Muestra/oculta el código del reducer en pantalla |
+| `RESET` | Restaura el estado inicial |
 
 ---
 
@@ -79,22 +99,16 @@ El carrito persiste en `localStorage` entre recargas de página.
 src/
 ├── App.jsx
 ├── context/
-│   ├── ThemeContext.jsx      # tema light/dark (rama 03)
-│   ├── LangContext.jsx       # idioma es/en (rama 03)
-│   └── CartContext.jsx       # carrito con useReducer + localStorage
+│   ├── ThemeContext.jsx
+│   └── LangContext.jsx
 ├── pages/
-│   ├── HooksHub.jsx          # menú principal de hooks
-│   ├── Tienda.jsx            # tienda integradora
+│   ├── ReducersHub.jsx
+│   ├── GestorTareas.jsx
 │   ├── Layout.jsx
-│   └── hooks/
-│       ├── UseState.jsx
-│       ├── UseEffect.jsx
-│       ├── UseRef.jsx
-│       ├── UseContextHook.jsx
-│       ├── UseReducer.jsx
-│       ├── UseMemo.jsx
-│       ├── UseCallback.jsx
-│       └── UseCustomHook.jsx
+│   ├── NotFound.jsx
+│   └── reducers/
+│       ├── Intro.jsx
+│       └── Patrones.jsx
 └── index.css
 ```
 
@@ -102,18 +116,18 @@ src/
 
 ## Qué explorar
 
-1. **`/hooks/*`** — cada página tiene demos interactivos + snippets del código real usado.
-2. **`/tienda` — badges de hooks** — haz clic en cualquier badge para ver exactamente dónde y cómo se usa ese hook dentro de la tienda.
-3. **Carrito persistente** — agrega productos, recarga la página. El carrito sobrevive gracias a `useEffect` + `localStorage` en `CartProvider`.
-4. **Debounce en acción** — escribe rápido en el buscador de la tienda; el filtrado solo se ejecuta cuando pausas 300ms (`useDebounce`).
-5. **`React.memo` + `useCallback`** — abre DevTools → Profiler para ver que las tarjetas de productos no re-renderizan al cambiar filtros o el toast.
+1. **`/reducers/intro`** — el contador side-by-side muestra cómo la misma lógica se estructura diferente. Observa cómo con useReducer la intención de cada acción queda explícita.
+2. **`/reducers/patrones` — Async** — haz clic en el ID `99` para ver el estado de error. Nota que es imposible tener `loading: true` y `error: 'algo'` al mismo tiempo.
+3. **`/reducers/patrones` — Undo/Redo** — agrega y elimina notas; observa los contadores de historial y futuro cambiar.
+4. **`/tareas` — Ver reducer** — activa el botón "Ver reducer" para ver el código exacto que maneja todas las interacciones de la página.
+5. **`/tareas` — Stats clicables** — los números de la parte superior actúan como filtros de atajo.
 
 ---
 
 ## Rama anterior
 
 ```bash
-git checkout 03-context
+git checkout 04-hooks
 ```
 
-*Rama: `04-hooks` | Repositorio: React Progresivo*
+*Rama: `05-reducers` | Repositorio: React Progresivo*

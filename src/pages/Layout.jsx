@@ -7,14 +7,14 @@ export default function Layout() {
   const { lang, toggle: toggleLang } = useLang()
 
   const NAV_LINKS = [
-    { to: '/hooks',   label: 'Hooks',   end: false },
-    { to: '/tienda',  label: 'Tienda',  end: false },
+    { to: '/reducers', label: 'Reducers', end: false },
+    { to: '/tareas',   label: 'Gestor de Tareas', end: false },
   ]
 
   return (
     <div className="app">
       <header className="header">
-        <span className="header-logo">React Hooks</span>
+        <span className="header-logo">useReducer</span>
         <nav className="header-nav">
           {NAV_LINKS.map(({ to, label, end }) => (
             <NavLink
